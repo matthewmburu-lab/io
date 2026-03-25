@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard - Nyumba Find</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/student-dashboard.css">
+    <link rel="stylesheet" href="css/utils.css">
+  
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="logo">
+            <i class="ri-home-4-line"></i> Nyumba Find
+        </div>
+
+        <div class="nav-icons">
+            <button id="darkModeToggle" class="dark-mode-btn" title="Toggle dark mode">🌙</button>
+
+            <span class="messages-icon" id="messagesIconBtn" title="Messages">
+                <i class="ri-mail-line"></i>
+                <span id="messageCount" class="badge">0</span>
+            </span>
+
+            <div class="profile">
+                <i class="ri-user-circle-line"></i>
+
+                <div class="dropdown">
+                    <a href="#" id="profileBtn"><i class="ri-user-line"></i> Profile</a>
+                    <a href="#" id="savedBtn"><i class="ri-heart-line"></i> Saved (<span id="savedCount">0</span>)</a>
+                    <a href="index.html" id="logoutBtn"><i class="ri-logout-box-line"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="welcome">
+        <h2>Welcome Back 👋</h2>
+        <p id="userGreeting">Find your perfect student apartment today.</p>
+    </section>
+
+    <section class="filters">
+        <input type="text" id="searchInput" placeholder="🔍 Search by location...">
+
+        <select id="priceFilter">
+            <option value="">💰 Any Price</option>
+            <option value="10000">Under KSh 10,000</option>
+            <option value="20000">Under KSh 20,000</option>
+            <option value="30000">Under KSh 30,000</option>
+            <option value="50000">Under KSh 50,000</option>
+        </select>
+
+        <select id="roomFilter">
+            <option value="">🏠 Room Type</option>
+            <option value="Bedsitter">Bedsitter</option>
+            <option value="Studio">Studio</option>
+            <option value="1 Bedroom">1 Bedroom</option>
+            <option value="2 Bedroom">2 Bedroom</option>
+            <option value="3 Bedroom">3 Bedroom</option>
+        </select>
+
+        <select id="sortFilter">
+            <option value="newest">🆕 Newest First</option>
+            <option value="price-low">💰 Price: Low to High</option>
+            <option value="price-high">💰 Price: High to Low</option>
+        </select>
+
+        <div class="filter-amenities">
+            <details>
+                <summary>🏢 Amenities</summary>
+                <div class="amenities-dropdown">
+                    <label><input type="checkbox" class="amenity-filter" value="WiFi"> WiFi</label>
+                    <label><input type="checkbox" class="amenity-filter" value="Water"> Water</label>
+                    <label><input type="checkbox" class="amenity-filter" value="Parking"> Parking</label>
+                    <label><input type="checkbox" class="amenity-filter" value="Security"> Security</label>
+                    <label><input type="checkbox" class="amenity-filter" value="Furnished"> Furnished</label>
+                </div>
+            </details>
+        </div>
+
+        <button id="resetBtn" class="btn-reset"><i class="ri-refresh-line"></i> Reset</button>
+    </section>
+
+    <section class="apartments">
+        <div id="apartmentContainer" class="apartments-grid"></div>
+    </section>
+
+    <div id="paginationContainer" class="pagination-container" style="display: none;">
+        <button id="prevBtn" class="btn-pagination"><i class="ri-arrow-left-line"></i> Previous</button>
+        <span id="pageInfo">Page 1</span>
+        <button id="nextBtn" class="btn-pagination">Next <i class="ri-arrow-right-line"></i></button>
+    </div>
+
+    <section id="messagesSection" style="display:none;">
+        <div class="section-container">
+            <h2>Your Messages</h2>
+            <div id="studentMessagesBox"></div>
+        </div>
+    </section>
+
+    <section id="profileSection" style="display:none;">
+        <div class="section-container">
+            <h2>Student Profile</h2>
+            <div class="profile-card">
+                <p><strong>👤 Name:</strong> <span id="profileName">User</span></p>
+                <p><strong>📧 Email:</strong> <span id="profileEmail">user@email.com</span></p>
+                <p><strong>📱 Phone:</strong> <span id="profilePhone">N/A</span></p>
+                <p><strong>📅 Member Since:</strong> <span id="profileDate">N/A</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="savedSection" style="display:none;">
+        <div class="section-container">
+            <h2>Saved Apartments</h2>
+            <div id="savedContainer"></div>
+        </div>
+    </section>
+    <script src="js/utils.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/auth-helpers.js"></script>
+    
+    <script src="js/student-dashboard.js"></script>
+</body>
+</html>

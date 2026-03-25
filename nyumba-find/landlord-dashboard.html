@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Landlord Dashboard - Nyumba Find</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/landlord.css">
+    <link rel="stylesheet" href="css/utils.css">
+    <script src="js/utils.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/auth-helpers.js"></script>
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="ri-home-4-line"></i> Dream Homes</h2>
+            </div>
+            <ul>
+                <li id="dashboardBtn" class="active"><i class="ri-dashboard-line"></i> Dashboard</li>
+                <li id="listingsBtn"><i class="ri-building-line"></i> My Listings</li>
+                <li id="messagesBtn"><i class="ri-message-2-line"></i> Messages <span class="badge" id="messageBadge">0</span></li>
+                <li id="addApartmentBtn"><i class="ri-add-box-line"></i> Add Apartment</li>
+
+
+
+                <li id="profileBtn"><i class="ri-user-line"></i> My Profile</li>
+
+                <li id="logoutBtn"><i class="ri-logout-box-line"></i> Logout</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <div id="dashboardSection" class="section">
+                <h2>📊 Dashboard Overview</h2>
+                <div class="cards">
+                    <div class="card">
+                        <i class="ri-building-line card-icon"></i>
+                        <h3 id="listingCount">0</h3>
+                        <p>Active Listings</p>
+                    </div>
+
+                    <div class="card">
+                        <i class="ri-mail-line card-icon"></i>
+                        <h3 id="messageCount">0</h3>
+                        <p>Student Messages</p>
+                    </div>
+
+                    <div class="card">
+                        <i class="ri-star-line card-icon"></i>
+                        <h3 id="reviewCount">0</h3>
+                        <p>Total Reviews</p>
+                    </div>
+                </div>
+            </div>
+
+            <section id="listingsSection" class="section" style="display:none;">
+                <h2>🏢 My Apartments</h2>
+                <div id="listingsTableContainer">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Apartment</th>
+                                <th>Location</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listingTable">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="messagesSection" class="section" style="display:none;">
+                <h2>💬 Student Messages</h2>
+                <div id="messageBox"></div>
+            </section>
+
+            <section id="addApartmentSection" class="section" style="display:none;">
+                <h2>➕ Add New Apartment</h2>
+                <form id="listingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="ri-file-text-line"></i> Apartment Title</label>
+                            <input type="text" id="title" placeholder="e.g., Cozy 1BR in Westlands" required>
+                            <span class="form-error" id="titleError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="ri-map-pin-line"></i> Location</label>
+                            <input type="text" id="location" placeholder="e.g., Westlands, Nairobi" required>
+                            <span class="form-error" id="locationError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="ri-door-lock-line"></i> Room Type</label>
+                            <select id="roomType" required>
+                                <option value="">Select room type</option>
+                                <option value="Bedsitter">Bedsitter</option>
+                                <option value="Studio">Studio</option>
+                                <option value="1 Bedroom">1 Bedroom</option>
+                                <option value="2 Bedroom">2 Bedroom</option>
+                                <option value="3 Bedroom">3 Bedroom</option>
+                            </select>
+                            <span class="form-error" id="roomError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="ri-money-dollar-circle-line"></i> Price per Month (KSh)</label>
+                            <input type="number" id="price" placeholder="e.g., 15000" required>
+                            <span class="form-error" id="priceError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="ri-checkbox-circle-line"></i> Amenities</label>
+                        <div class="amenities-group">
+                            <label><input type="checkbox" value="Water" class="amenity"> Water</label>
+                            <label><input type="checkbox" value="WiFi" class="amenity"> WiFi</label>
+                            <label><input type="checkbox" value="Parking" class="amenity"> Parking</label>
+                            <label><input type="checkbox" value="Security" class="amenity"> Security</label>
+                            <label><input type="checkbox" value="Furnished" class="amenity"> Furnished</label>
+                            <label><input type="checkbox" value="Gym" class="amenity"> Gym</label>
+                            <label><input type="checkbox" value="Pool" class="amenity"> Pool</label>
+                            <label><input type="checkbox" value="Garden" class="amenity"> Garden</label>
+                        </div>
+                        <span class="form-error" id="amenitiesError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="ri-image-add-line"></i> Apartment Image</label>
+                        <input type="file" id="image" accept="image/*" required>
+                        <div id="imagePreview" style="margin-top: 15px;"></div>
+                        <span class="form-error" id="imageError"></span>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="ri-save-line"></i> Add Listing
+                    </button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/landlord.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const profileBtn = document.getElementById("profileBtn");
+            if (profileBtn) {
+                profileBtn.addEventListener("click", function () {
+                    console.log('Profile button clicked from HTML!');
+                    window.location.href = "landlord-profile.html";
+                });
+            }
+        });
+    </script>
+    <script src="js/landlord-profile.js"></script>
+</body>
+</html>
